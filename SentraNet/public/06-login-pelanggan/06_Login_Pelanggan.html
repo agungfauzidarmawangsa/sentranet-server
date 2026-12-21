@@ -1,0 +1,230 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Masuk ke Portal Pelanggan — SentraNet</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#93000B',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#B91C1C',
+        'on-primary-container': '#FFCDC7',
+        'secondary': '#006A63',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#99EFE5',
+        'on-secondary-container': '#006F67',
+        'tertiary': '#00497F',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#0061A6',
+        'on-tertiary-container': '#C1DBFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#FFF8F7',
+        'on-background': '#271816',
+        'surface': '#FFF8F7',
+        'surface-dim': '#F1D3D0',
+        'surface-bright': '#FFF8F7',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#FFF0EE',
+        'surface-container': '#FFE9E6',
+        'surface-container-high': '#FFE2DE',
+        'surface-container-highest': '#F9DCD8',
+        'on-surface': '#271816',
+        'surface-variant': '#FFDAD6',
+        'on-surface-variant': '#5B403D',
+        'outline': '#8F6F6C',
+        'outline-variant': '#E4BEB9',
+        'inverse-surface': '#3E2C2A',
+        'inverse-on-surface': '#FFEDEA',
+        'inverse-primary': '#FFB4AB',
+        'shadow': '#000000',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Sora"', 'sans-serif'],
+        'headline': ['"Sora"', 'sans-serif'],
+        'title': ['"Sora"', 'sans-serif'],
+        'body': ['"Work Sans"', 'sans-serif'],
+        'label': ['"Work Sans"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&amp;family=Work+Sans:wght@400;500;600&amp;family=Fira+Code:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/animations.css">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col items-center justify-center p-gutter-lg gap-gutter-lg">
+
+    <!-- Brand Lockup -->
+    <a href="../01-home-landing/01_Home_Landing.html" style="--sn-delay: 0ms" class="sn-animate-up flex items-center gap-gutter-sm group">
+      <span class="w-10 h-10 rounded-full overflow-hidden bg-surface-container-lowest flex items-center justify-center transition-transform duration-state-change group-hover:scale-105">
+        <img src="/assets/icon_sentranet.png" alt="Logo SentraNet" class="w-full h-full object-cover scale-[1.85]">
+      </span>
+      <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">SentraNet</span>
+    </a>
+
+    <!-- Centered Auth Card -->
+    <main class="sn-animate-modal w-full max-w-md bg-surface-container-lowest rounded-xl p-gutter-xl shadow-xl shadow-shadow/10 flex flex-col gap-gutter-lg">
+      <header class="flex flex-col gap-gutter-xs">
+        <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+          Masuk ke Portal Pelanggan
+        </h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+          Kelola tagihan bulanan, ubah kata sandi Wi-Fi, dan pantau status jaringan rumah Anda.
+        </p>
+      </header>
+
+      <div id="login-error" class="hidden sn-animate-fade bg-error-container text-on-error-container rounded-lg px-4 py-3 text-body-md font-body flex items-center gap-2">
+        <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">error</span>
+        <span id="login-error-text"></span>
+      </div>
+
+      <form onsubmit="handleLogin(event)" class="flex flex-col gap-gutter-md">
+        <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs w-full">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Email atau ID Pelanggan</span>
+          <div class="relative flex items-center">
+            <span aria-hidden="true" class="material-symbols-outlined absolute left-3.5 text-outline text-title-lg pointer-events-none">person</span>
+            <input id="login-identifier" type="text" value="nadia.kusuma@gmail.com" required class="w-full pl-11 pr-gutter-md py-3 rounded bg-surface-container-lowest text-on-surface border border-outline-variant focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none font-body text-body-md">
+          </div>
+        </label>
+
+        <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-gutter-xs w-full">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Kata sandi</span>
+          <div class="relative flex items-center">
+            <span aria-hidden="true" class="material-symbols-outlined absolute left-3.5 text-outline text-title-lg pointer-events-none">lock</span>
+            <input id="login-pass" type="password" value="sentranet2026" autocomplete="current-password" required class="w-full pl-11 pr-12 py-3 rounded bg-surface-container-lowest text-on-surface border border-outline-variant focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none font-body text-body-md">
+            <button type="button" onclick="togglePass()" aria-label="Tampilkan atau sembunyikan kata sandi" class="absolute right-3 text-outline hover:text-on-surface cursor-pointer">
+              <span id="pass-icon" class="material-symbols-outlined text-title-lg">visibility</span>
+            </button>
+          </div>
+        </label>
+
+        <button id="btn-login" type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="sn-btn-press w-full mt-gutter-xs inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-3.5 rounded-full bg-primary text-on-primary shadow-md hover:bg-primary-container transition-colors duration-state-change cursor-pointer">
+          <span id="login-label" data-design-text-token="label-lg" class="font-label text-label-lg">Masuk ke Akun</span>
+          <span id="login-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">login</span>
+        </button>
+      </form>
+
+      <footer class="pt-gutter-md border-t border-outline-variant/40 flex items-center justify-between gap-gutter-sm">
+        <a href="../01-home-landing/01_Home_Landing.html" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant hover:text-primary">
+          Kembali ke Beranda
+        </a>
+        <a href="../05-cek-status-order/05_Cek_Status_Order.html" data-design-text-token="label-lg" class="font-label text-label-lg text-primary hover:underline">
+          Lacak Pesanan
+        </a>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/assets/ui.js"></script>
+  <script>
+    function togglePass() {
+      var input = document.getElementById('login-pass');
+      var icon = document.getElementById('pass-icon');
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.textContent = 'visibility_off';
+      } else {
+        input.type = 'password';
+        icon.textContent = 'visibility';
+      }
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      var btn = document.getElementById('btn-login');
+      var label = document.getElementById('login-label');
+      var icon = document.getElementById('login-icon');
+      var errBox = document.getElementById('login-error');
+      var errText = document.getElementById('login-error-text');
+
+      errBox.classList.add('hidden');
+      btn.disabled = true;
+      label.textContent = 'Memeriksa...';
+      icon.textContent = 'progress_activity';
+      icon.classList.add('sn-spin');
+
+      fetch('/api/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          identifier: document.getElementById('login-identifier').value.trim(),
+          password: document.getElementById('login-pass').value,
+        }),
+      })
+        .then(function (res) {
+          return res.json().then(function (data) {
+            return { ok: res.ok, data: data };
+          });
+        })
+        .then(function (result) {
+          if (!result.ok) {
+            throw new Error(result.data.error || 'Gagal masuk ke akun.');
+          }
+          window.location.href = '../07-dashboard-pelanggan/07_Dashboard_Pelanggan.html';
+        })
+        .catch(function (err) {
+          btn.disabled = false;
+          label.textContent = 'Masuk ke Akun';
+          icon.textContent = 'login';
+          icon.classList.remove('sn-spin');
+          errText.textContent = err.message;
+          errBox.classList.remove('hidden');
+        });
+    }
+  </script>
+</body></html>

@@ -1,0 +1,144 @@
+@keyframes snFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes snFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes snModalPop {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes snPulseRing {
+  0% {
+    box-shadow: 0 0 0 0 rgba(0, 106, 99, 0.45);
+  }
+  70% {
+    box-shadow: 0 0 0 7px rgba(0, 106, 99, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(0, 106, 99, 0);
+  }
+}
+
+@keyframes snPulsePrimary {
+  0% {
+    box-shadow: 0 0 0 0 rgba(147, 0, 11, 0.28);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgba(147, 0, 11, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(147, 0, 11, 0);
+  }
+}
+
+@keyframes snToastIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes snSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.sn-animate-up {
+  opacity: 0;
+  animation: snFadeUp 460ms cubic-bezier(0.2, 0, 0, 1) forwards;
+  animation-delay: var(--sn-delay, 0ms);
+}
+
+.sn-animate-fade {
+  animation: snFadeIn 280ms cubic-bezier(0.2, 0, 0, 1) forwards;
+}
+
+.sn-animate-modal {
+  animation: snModalPop 280ms cubic-bezier(0.2, 0, 0, 1) forwards;
+}
+
+.sn-animate-backdrop {
+  animation: snFadeIn 220ms ease-out forwards;
+}
+
+.sn-card-hover {
+  transition: transform 240ms cubic-bezier(0.2, 0, 0, 1), box-shadow 240ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.sn-card-hover:hover {
+  transform: translateY(-4px);
+}
+
+.sn-btn-press {
+  transition: transform 120ms ease-out, background-color 150ms ease-out, opacity 150ms ease-out;
+}
+
+.sn-btn-press:active {
+  transform: scale(0.98);
+}
+
+.sn-pulse-dot {
+  animation: snPulseRing 2.2s infinite;
+}
+
+.sn-pulse-active-card {
+  animation: snPulsePrimary 2.5s infinite;
+}
+
+.sn-spin {
+  animation: snSpin 800ms linear infinite;
+}
+
+.sn-toast {
+  animation: snToastIn 240ms cubic-bezier(0.2, 0, 0, 1) forwards;
+}
+
+details[open] > div {
+  animation: snFadeUp 220ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sn-animate-up,
+  .sn-animate-fade,
+  .sn-animate-modal,
+  .sn-animate-backdrop,
+  .sn-pulse-dot,
+  .sn-pulse-active-card,
+  .sn-toast,
+  details[open] > div {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .sn-card-hover:hover,
+  .sn-btn-press:active {
+    transform: none !important;
+  }
+}

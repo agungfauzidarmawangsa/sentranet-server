@@ -1,0 +1,13 @@
+{
+  "name": "sentranet",
+  "version": "1.0.0",
+  "description": "SentraNet Fiber Internet — Full-stack landing, coverage checker, registration, order tracking, and customer portal",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test tests/api.test.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}

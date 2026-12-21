@@ -1,0 +1,286 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cek Jangkauan Area — SentraNet</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#93000B',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#B91C1C',
+        'on-primary-container': '#FFCDC7',
+        'secondary': '#006A63',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#99EFE5',
+        'on-secondary-container': '#006F67',
+        'tertiary': '#00497F',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#0061A6',
+        'on-tertiary-container': '#C1DBFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#FFF8F7',
+        'on-background': '#271816',
+        'surface': '#FFF8F7',
+        'surface-dim': '#F1D3D0',
+        'surface-bright': '#FFF8F7',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#FFF0EE',
+        'surface-container': '#FFE9E6',
+        'surface-container-high': '#FFE2DE',
+        'surface-container-highest': '#F9DCD8',
+        'on-surface': '#271816',
+        'surface-variant': '#FFDAD6',
+        'on-surface-variant': '#5B403D',
+        'outline': '#8F6F6C',
+        'outline-variant': '#E4BEB9',
+        'inverse-surface': '#3E2C2A',
+        'inverse-on-surface': '#FFEDEA',
+        'inverse-primary': '#FFB4AB',
+        'shadow': '#000000',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Sora"', 'sans-serif'],
+        'headline': ['"Sora"', 'sans-serif'],
+        'title': ['"Sora"', 'sans-serif'],
+        'body': ['"Work Sans"', 'sans-serif'],
+        'label': ['"Work Sans"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&amp;family=Work+Sans:wght@400;500;600&amp;family=Fira+Code:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/animations.css">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen relative flex items-center justify-center p-gutter-lg">
+
+    <!-- Dimmed Landing Preview Backdrop -->
+    <div aria-hidden="true" class="fixed inset-0 bg-surface overflow-hidden pointer-events-none select-none">
+      <div class="max-w-6xl mx-auto px-page-margin py-gutter-lg flex items-center justify-between border-b border-outline-variant/40">
+        <span class="font-title text-title-lg text-on-surface">SentraNet</span>
+        <div class="flex gap-gutter-lg font-label text-label-lg text-on-surface-variant">
+          <span>Paket Internet</span>
+          <span>Cek Jangkauan</span>
+          <span>FAQ</span>
+        </div>
+      </div>
+      <div class="max-w-6xl mx-auto px-page-margin py-section grid grid-cols-12 gap-gutter-xl">
+        <div class="col-span-6 flex flex-col gap-gutter-md">
+          <div class="font-display text-display-lg text-on-surface">Akses Fiber Jelas, Harga Tetap Setiap Bulan</div>
+          <div class="font-body text-body-lg text-on-surface-variant">Nikmati koneksi internet rumah berkecepatan tinggi untuk kerja jarak jauh.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scrim Click-Outside Target -->
+    <a href="../01-home-landing/01_Home_Landing.html" aria-label="Tutup modal dan kembali ke beranda" class="sn-animate-backdrop fixed inset-0 bg-scrim/50 backdrop-blur-[2px] z-10 cursor-pointer"></a>
+
+    <!-- Centered Modal Overlay -->
+    <section role="dialog" aria-modal="true" aria-labelledby="modal-title" class="sn-animate-modal relative z-20 w-full max-w-xl bg-surface-container-lowest rounded-xl p-gutter-xl shadow-2xl shadow-shadow/20 flex flex-col gap-gutter-lg">
+      <header class="flex items-start justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 id="modal-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+            Cek Jangkauan Area Fiber
+          </h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+            Masukkan kelurahan atau nama jalan untuk memastikan ketersediaan jaringan ODP SentraNet di lokasi Anda.
+          </p>
+        </div>
+
+        <a href="../01-home-landing/01_Home_Landing.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Tutup modal" class="sn-btn-press shrink-0 inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-low text-on-surface hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-lg">close</span>
+        </a>
+      </header>
+
+      <!-- Area Search Input -->
+      <form onsubmit="handleSearchSubmit(event)" class="flex flex-col gap-gutter-sm">
+        <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs w-full">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Lokasi / Kelurahan</span>
+          <div class="relative flex items-center gap-2">
+            <span aria-hidden="true" class="material-symbols-outlined absolute left-3.5 text-outline text-title-lg pointer-events-none">search</span>
+            <input id="area-input" type="text" value="Kemang, Jakarta Selatan" placeholder="Contoh: Kemang, Dago, Gubeng, atau Cikarang" class="w-full pl-11 pr-24 py-3 rounded bg-surface-container-lowest text-on-surface placeholder:text-outline border border-outline-variant focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none font-body text-body-md">
+            <button type="submit" id="btn-cek-area" class="sn-btn-press absolute right-1.5 px-4 py-1.5 rounded-full bg-primary text-on-primary font-label text-label-sm hover:bg-primary-container cursor-pointer transition-colors duration-state-change">
+              Cek
+            </button>
+          </div>
+        </label>
+
+        <!-- Quick area simulation buttons -->
+        <div class="flex flex-wrap items-center gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Coba lokasi:</span>
+          <button type="button" onclick="checkCoverage('Kemang, Jakarta Selatan')" class="sn-btn-press px-3 py-1 rounded-full bg-surface-container-low hover:bg-surface-container font-label text-label-sm text-on-surface cursor-pointer">
+            Kemang
+          </button>
+          <button type="button" onclick="checkCoverage('Dago, Bandung')" class="sn-btn-press px-3 py-1 rounded-full bg-surface-container-low hover:bg-surface-container font-label text-label-sm text-on-surface cursor-pointer">
+            Dago
+          </button>
+          <button type="button" onclick="checkCoverage('Gubeng, Surabaya')" class="sn-btn-press px-3 py-1 rounded-full bg-surface-container-low hover:bg-surface-container font-label text-label-sm text-on-surface cursor-pointer">
+            Gubeng
+          </button>
+          <button type="button" onclick="checkCoverage('Cikarang Baru, Bekasi')" class="sn-btn-press px-3 py-1 rounded-full bg-surface-container-low hover:bg-surface-container font-label text-label-sm text-on-surface cursor-pointer">
+            Cikarang (Belum Tercover)
+          </button>
+        </div>
+      </form>
+
+      <!-- Loading State -->
+      <div id="result-loading" class="hidden bg-surface-container-low rounded-lg p-gutter-md items-center gap-gutter-sm">
+        <span class="material-symbols-outlined text-primary text-title-lg sn-spin" aria-hidden="true">progress_activity</span>
+        <span class="font-body text-body-md text-on-surface-variant">Memeriksa ketersediaan ODP terdekat...</span>
+      </div>
+
+      <!-- Coverage Result Card (Covered state) -->
+      <div id="result-covered" class="sn-animate-fade bg-surface-container-low rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container">
+            <span class="w-2 h-2 rounded-full bg-secondary sn-pulse-dot"></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Area Tercover</span>
+          </span>
+          <span id="odp-code" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">ODP-JKS-104 • Jarak 35 m</span>
+        </div>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">
+          Jaringan fiber optik SentraNet tersedia di <strong id="area-label-covered">Kemang, Jakarta Selatan</strong>. Slot pemasangan teknisi tersedia <span id="slot-label-covered">besok pukul 09.00–12.00</span>.
+        </p>
+      </div>
+
+      <!-- Uncovered Result Card -->
+      <div id="result-uncovered" class="hidden sn-animate-fade bg-error-container/50 rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+        <span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" role="status" class="self-start inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-error-container text-on-error-container">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Belum Tercover</span>
+        </span>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface">
+          Jaringan fiber kami belum menjangkau <strong id="area-label-uncovered">Cikarang Baru, Bekasi</strong>. Kami sedang memperluas jaringan ODP ke area ini.
+        </p>
+      </div>
+
+      <!-- Modal Footer Actions -->
+      <footer class="flex flex-wrap items-center justify-end gap-gutter-sm pt-gutter-sm border-t border-outline-variant/40">
+        <a href="../01-home-landing/01_Home_Landing.html" data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" class="sn-btn-press inline-flex items-center justify-center px-gutter-lg py-3 rounded-full text-on-surface hover:bg-surface-container-low transition-colors duration-state-change">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Tutup</span>
+        </a>
+
+        <a id="btn-daftar-sekarang" href="../03-form-pendaftaran/03_Form_Pendaftaran.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="sn-btn-press inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-full bg-primary text-on-primary shadow-md hover:bg-primary-container transition-colors duration-state-change">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Daftar Sekarang</span>
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+        </a>
+      </footer>
+    </section>
+  </div>
+
+  <script src="/assets/ui.js"></script>
+  <script>
+    function handleSearchSubmit(e) {
+      e.preventDefault();
+      var q = document.getElementById('area-input').value.trim();
+      if (!q) {
+        window.SentraUI.showToast('Masukkan nama kelurahan atau jalan terlebih dahulu.', 'error');
+        return;
+      }
+      checkCoverage(q);
+    }
+
+    function checkCoverage(query) {
+      var input = document.getElementById('area-input');
+      var loadingBox = document.getElementById('result-loading');
+      var coveredBox = document.getElementById('result-covered');
+      var uncoveredBox = document.getElementById('result-uncovered');
+      var cta = document.getElementById('btn-daftar-sekarang');
+
+      input.value = query;
+      loadingBox.classList.remove('hidden');
+      loadingBox.classList.add('flex');
+      coveredBox.classList.add('hidden');
+      uncoveredBox.classList.add('hidden');
+
+      fetch('/api/coverage?q=' + encodeURIComponent(query))
+        .then(function (res) { return res.json(); })
+        .then(function (data) {
+          loadingBox.classList.add('hidden');
+          loadingBox.classList.remove('flex');
+
+          if (data.covered) {
+            coveredBox.classList.remove('hidden');
+            uncoveredBox.classList.add('hidden');
+            document.getElementById('area-label-covered').textContent = data.area;
+            document.getElementById('odp-code').textContent = data.odpCode + ' • Jarak ' + data.distanceM + ' m';
+            document.getElementById('slot-label-covered').textContent = (data.nextSlot || 'besok pukul 09.00–12.00').toLowerCase();
+            cta.classList.remove('hidden');
+            cta.href = '../03-form-pendaftaran/03_Form_Pendaftaran.html?area=' + encodeURIComponent(data.area);
+            try {
+              localStorage.setItem('sentranet_area', data.area);
+              localStorage.setItem('sentranet_odp', data.odpCode);
+            } catch (e) {}
+          } else {
+            coveredBox.classList.add('hidden');
+            uncoveredBox.classList.remove('hidden');
+            document.getElementById('area-label-uncovered').textContent = data.area || query;
+            cta.classList.add('hidden');
+          }
+        })
+        .catch(function () {
+          loadingBox.classList.add('hidden');
+          loadingBox.classList.remove('flex');
+          window.SentraUI.showToast('Gagal menghubungi server cek jangkauan.', 'error');
+        });
+    }
+
+    (function init() {
+      checkCoverage('Kemang, Jakarta Selatan');
+    })();
+  </script>
+</body></html>

@@ -1,0 +1,334 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>05_Cek_Status_Order — SentraNet</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#93000B',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#B91C1C',
+        'on-primary-container': '#FFCDC7',
+        'secondary': '#006A63',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#99EFE5',
+        'on-secondary-container': '#006F67',
+        'tertiary': '#00497F',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#0061A6',
+        'on-tertiary-container': '#C1DBFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#FFF8F7',
+        'on-background': '#271816',
+        'surface': '#FFF8F7',
+        'surface-dim': '#F1D3D0',
+        'surface-bright': '#FFF8F7',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#FFF0EE',
+        'surface-container': '#FFE9E6',
+        'surface-container-high': '#FFE2DE',
+        'surface-container-highest': '#F9DCD8',
+        'on-surface': '#271816',
+        'surface-variant': '#FFDAD6',
+        'on-surface-variant': '#5B403D',
+        'outline': '#8F6F6C',
+        'outline-variant': '#E4BEB9',
+        'inverse-surface': '#3E2C2A',
+        'inverse-on-surface': '#FFEDEA',
+        'inverse-primary': '#FFB4AB',
+        'shadow': '#000000',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Sora"', 'sans-serif'],
+        'headline': ['"Sora"', 'sans-serif'],
+        'title': ['"Sora"', 'sans-serif'],
+        'body': ['"Work Sans"', 'sans-serif'],
+        'label': ['"Work Sans"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&amp;family=Work+Sans:wght@400;500;600&amp;family=Fira+Code:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/animations.css">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="bg-surface-container-lowest border-b border-outline-variant/40">
+      <div class="max-w-4xl mx-auto px-page-margin h-20 flex items-center justify-between gap-gutter-md">
+        <a href="../01-home-landing/01_Home_Landing.html" data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" class="sn-btn-press inline-flex items-center gap-gutter-sm px-gutter-md py-2 rounded-full text-on-surface hover:bg-surface-container-low transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Kembali ke Beranda</span>
+        </a>
+
+        <a href="../01-home-landing/01_Home_Landing.html" class="flex items-center gap-gutter-sm group">
+          <span class="w-9 h-9 rounded-full overflow-hidden bg-surface-container-lowest flex items-center justify-center transition-transform duration-state-change group-hover:scale-105">
+            <img src="/assets/icon_sentranet.png" alt="Logo SentraNet" class="w-full h-full object-cover scale-[1.85]">
+          </span>
+          <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">SentraNet</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-4xl w-full mx-auto px-page-margin py-gutter-xl flex flex-col gap-gutter-lg">
+      <div style="--sn-delay: 0ms" class="sn-animate-up flex flex-col gap-gutter-xs">
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">
+          Lacak Status Pemasangan
+        </h1>
+        <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant">
+          Pantau progres penarikan kabel fiber dan jadwal kedatangan teknisi ke rumah Anda.
+        </p>
+      </div>
+
+      <!-- Search Order Bar -->
+      <form onsubmit="lookupOrder(event)" style="--sn-delay: 70ms" class="sn-animate-up bg-surface-container-lowest rounded-xl p-gutter-lg shadow-md shadow-shadow/5 flex flex-col sm:flex-row items-stretch sm:items-end gap-gutter-md">
+        <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex-1 flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Kode Pesanan</span>
+          <div class="relative flex items-center">
+            <span aria-hidden="true" class="material-symbols-outlined absolute left-3.5 text-outline text-title-lg pointer-events-none">confirmation_number</span>
+            <input id="order-code-input" type="text" value="SN-2026-8841" placeholder="Contoh: SN-2026-8841" class="w-full pl-11 pr-gutter-md py-3 rounded bg-surface-container-lowest text-on-surface border border-outline-variant focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none font-mono text-mono-sm uppercase">
+          </div>
+        </label>
+
+        <button type="submit" id="btn-cek-status" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="sn-btn-press inline-flex items-center justify-center px-gutter-xl py-3.5 rounded-full bg-primary text-on-primary shadow-md hover:bg-primary-container transition-colors duration-state-change cursor-pointer">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Cek Status</span>
+        </button>
+      </form>
+
+      <!-- Not Found Banner -->
+      <div id="order-not-found" class="hidden sn-animate-fade bg-error-container/70 rounded-xl p-gutter-lg items-center gap-gutter-md">
+        <span class="material-symbols-outlined text-error text-headline-md" aria-hidden="true">search_off</span>
+        <div>
+          <p class="font-title text-title-md text-on-error-container">Kode pesanan tidak ditemukan</p>
+          <p id="order-error-msg" class="font-body text-body-md text-on-surface-variant">Periksa kembali kode pesanan Anda (contoh: SN-2026-8841 atau SN-2026-7702).</p>
+        </div>
+      </div>
+
+      <!-- Order Progress Card -->
+      <section id="order-card" style="--sn-delay: 140ms" class="sn-animate-up bg-surface-container-lowest rounded-xl p-gutter-xl shadow-lg shadow-shadow/5 flex flex-col gap-gutter-xl">
+        <header class="flex flex-wrap items-center justify-between gap-gutter-md pb-gutter-md border-b border-outline-variant/40">
+          <div class="flex flex-col gap-gutter-xs">
+            <span id="order-id-display" data-design-text-token="mono-lg" class="font-mono text-mono-lg text-on-surface tabular-nums">SN-2026-8841</span>
+            <p id="order-meta-display" data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Nadia Kusuma • Jl. Kemang Timur No. 18B</p>
+          </div>
+
+          <span id="order-status-badge" data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-secondary-container text-on-secondary-container">
+            <span class="w-2 h-2 rounded-full bg-secondary"></span>
+            <span id="order-status-text" data-design-text-token="label-sm" class="font-label text-label-sm">Teknisi Dijadwalkan</span>
+          </span>
+        </header>
+
+        <!-- 4-Step Timeline -->
+        <ol id="timeline-grid" class="grid grid-cols-1 md:grid-cols-4 gap-gutter-md">
+          <li class="bg-surface-container-low rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="material-symbols-outlined text-secondary text-title-lg" aria-hidden="true">check_circle</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary">09:15</span>
+            </div>
+            <h2 data-design-text-token="title-md" class="font-body text-title-md text-on-surface">Pesanan Masuk</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Data pelanggan dan paket telah terverifikasi.</p>
+          </li>
+
+          <li class="bg-surface-container-low rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="material-symbols-outlined text-secondary text-title-lg" aria-hidden="true">check_circle</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary">09:40</span>
+            </div>
+            <h2 data-design-text-token="title-md" class="font-body text-title-md text-on-surface">Alokasi ODP</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Port ODP-JKS-104 siap digunakan untuk penarikan kabel.</p>
+          </li>
+
+          <li class="bg-surface-container-low rounded-lg p-gutter-md ring-2 ring-primary flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">engineering</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Berlangsung</span>
+            </div>
+            <h2 data-design-text-token="title-md" class="font-body text-title-md text-on-surface">Teknisi OTW</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Raka Pratama (ID: TK-412) dijadwalkan besok 09.00–12.00.</p>
+          </li>
+
+          <li class="bg-surface-container-lowest border border-outline-variant/60 rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="material-symbols-outlined text-on-surface-variant text-title-lg" aria-hidden="true">wifi</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Menunggu</span>
+            </div>
+            <h2 data-design-text-token="title-md" class="font-body text-title-md text-on-surface">Aktif &amp; Uji</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Router aktif dan kecepatan simetris diverifikasi.</p>
+          </li>
+        </ol>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-surface-container-lowest border-t border-outline-variant/40 mt-auto">
+      <div class="max-w-4xl mx-auto px-page-margin py-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-gutter-sm">
+        <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">SentraNet Fiber • Lacak Status Pemasangan</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">&copy; 2026 Agung Fauuzi. Hak cipta dilindungi.</span>
+      </div>
+    </footer>
+  </div>
+
+  <script src="/assets/ui.js"></script>
+  <script>
+    var STATUS_LABELS = {
+      PESANAN_MASUK: 'Pesanan Diterima',
+      ALOKASI_ODP: 'Alokasi ODP',
+      TEKNISI_OTW: 'Teknisi Dijadwalkan',
+      AKTIF: 'Layanan Aktif',
+    };
+
+    var STEP_ICONS = {
+      PESANAN_MASUK: 'check_circle',
+      ALOKASI_ODP: 'check_circle',
+      TEKNISI_OTW: 'engineering',
+      AKTIF: 'wifi',
+    };
+
+    function renderOrder(order) {
+      document.getElementById('order-not-found').classList.add('hidden');
+      document.getElementById('order-not-found').classList.remove('flex');
+      document.getElementById('order-card').classList.remove('hidden');
+
+      document.getElementById('order-id-display').textContent = order.orderCode;
+      document.getElementById('order-meta-display').textContent = order.customerName + ' • ' + order.address;
+      document.getElementById('order-status-text').textContent = STATUS_LABELS[order.status] || order.status;
+
+      var grid = document.getElementById('timeline-grid');
+      grid.innerHTML = '';
+      (order.timeline || []).forEach(function (step, idx) {
+        var li = document.createElement('li');
+        li.style.setProperty('--sn-delay', (idx * 60) + 'ms');
+
+        var isDone = step.state === 'done';
+        var isActive = step.state === 'active';
+
+        li.className = 'sn-animate-up rounded-lg p-gutter-md flex flex-col gap-gutter-sm ' +
+          (isActive
+            ? 'bg-surface-container-low ring-2 ring-primary'
+            : isDone
+              ? 'bg-surface-container-low'
+              : 'bg-surface-container-lowest border border-outline-variant/60');
+
+        var iconName = isDone ? 'check_circle' : (STEP_ICONS[step.key] || 'schedule');
+        var iconClass = isActive ? 'text-primary' : (isDone ? 'text-secondary' : 'text-on-surface-variant');
+        var timeClass = isActive
+          ? 'font-label text-label-sm text-primary'
+          : (isDone ? 'font-mono text-mono-sm text-secondary' : 'font-label text-label-sm text-on-surface-variant');
+
+        li.innerHTML =
+          '<div class="flex items-center justify-between">' +
+            '<span class="material-symbols-outlined ' + iconClass + ' text-title-lg" aria-hidden="true">' + iconName + '</span>' +
+            '<span class="' + timeClass + '"></span>' +
+          '</div>' +
+          '<h2 class="font-body text-title-md text-on-surface"></h2>' +
+          '<p class="font-body text-body-md text-on-surface-variant"></p>';
+
+        li.querySelector('div span:last-child').textContent = step.timestamp;
+        li.querySelector('h2').textContent = step.title;
+        li.querySelector('p').textContent = step.description;
+        grid.appendChild(li);
+      });
+    }
+
+    function fetchOrder(code) {
+      fetch('/api/orders/' + encodeURIComponent(code))
+        .then(function (res) {
+          return res.json().then(function (data) {
+            return { ok: res.ok, data: data };
+          });
+        })
+        .then(function (result) {
+          if (!result.ok) {
+            document.getElementById('order-card').classList.add('hidden');
+            var notFound = document.getElementById('order-not-found');
+            notFound.classList.remove('hidden');
+            notFound.classList.add('flex');
+            document.getElementById('order-error-msg').textContent = result.data.error || 'Pesanan tidak ditemukan.';
+            return;
+          }
+          renderOrder(result.data.order);
+        })
+        .catch(function () {
+          window.SentraUI.showToast('Gagal mengambil status pesanan.', 'error');
+        });
+    }
+
+    function lookupOrder(e) {
+      e.preventDefault();
+      var val = document.getElementById('order-code-input').value.trim().toUpperCase();
+      if (!val) {
+        window.SentraUI.showToast('Masukkan kode pesanan terlebih dahulu.', 'error');
+        return;
+      }
+      document.getElementById('order-code-input').value = val;
+      fetchOrder(val);
+    }
+
+    (function init() {
+      var params = new URLSearchParams(window.location.search);
+      var code = params.get('code');
+      if (!code) {
+        try { code = localStorage.getItem('sentranet_order_code'); } catch (e) {}
+      }
+      code = (code || 'SN-2026-8841').toUpperCase();
+      document.getElementById('order-code-input').value = code;
+      fetchOrder(code);
+    })();
+  </script>
+</body></html>

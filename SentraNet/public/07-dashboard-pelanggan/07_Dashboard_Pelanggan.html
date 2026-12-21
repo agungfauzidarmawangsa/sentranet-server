@@ -1,0 +1,362 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dasbor Layanan Rumah — SentraNet</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#93000B',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#B91C1C',
+        'on-primary-container': '#FFCDC7',
+        'secondary': '#006A63',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#99EFE5',
+        'on-secondary-container': '#006F67',
+        'tertiary': '#00497F',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#0061A6',
+        'on-tertiary-container': '#C1DBFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#FFF8F7',
+        'on-background': '#271816',
+        'surface': '#FFF8F7',
+        'surface-dim': '#F1D3D0',
+        'surface-bright': '#FFF8F7',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#FFF0EE',
+        'surface-container': '#FFE9E6',
+        'surface-container-high': '#FFE2DE',
+        'surface-container-highest': '#F9DCD8',
+        'on-surface': '#271816',
+        'surface-variant': '#FFDAD6',
+        'on-surface-variant': '#5B403D',
+        'outline': '#8F6F6C',
+        'outline-variant': '#E4BEB9',
+        'inverse-surface': '#3E2C2A',
+        'inverse-on-surface': '#FFEDEA',
+        'inverse-primary': '#FFB4AB',
+        'shadow': '#000000',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Sora"', 'sans-serif'],
+        'headline': ['"Sora"', 'sans-serif'],
+        'title': ['"Sora"', 'sans-serif'],
+        'body': ['"Work Sans"', 'sans-serif'],
+        'label': ['"Work Sans"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+        'surface-exit': '180ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&amp;family=Work+Sans:wght@400;500;600&amp;family=Fira+Code:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/animations.css">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Dashboard Header -->
+    <header class="bg-surface-container-lowest border-b border-outline-variant/40">
+      <div class="max-w-6xl mx-auto px-page-margin h-20 flex items-center justify-between gap-gutter-md">
+        <a href="../01-home-landing/01_Home_Landing.html" class="flex items-center gap-gutter-sm">
+          <span class="w-9 h-9 rounded-full overflow-hidden bg-surface-container-lowest flex items-center justify-center">
+            <img src="/assets/icon_sentranet.png" alt="Logo SentraNet" class="w-full h-full object-cover scale-[1.85]">
+          </span>
+          <span data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">SentraNet</span>
+        </a>
+
+        <div class="flex items-center gap-gutter-md">
+          <span id="header-customer" data-design-text-token="body-md" class="hidden sm:inline font-body text-body-md text-on-surface-variant">Memuat...</span>
+
+          <button type="button" onclick="handleLogout()" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="sn-btn-press inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded-full bg-surface-container-lowest text-primary border border-outline-variant hover:bg-surface-container-low transition-colors duration-state-change cursor-pointer">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Keluar</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Dashboard Content -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-page-margin py-gutter-xl flex flex-col gap-gutter-xl">
+      <div style="--sn-delay: 0ms" class="sn-animate-up flex flex-wrap items-center justify-between gap-gutter-md">
+        <div>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface">
+            Dasbor Layanan Rumah
+          </h1>
+          <p id="customer-address" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant">
+            Memuat alamat pemasangan...
+          </p>
+        </div>
+
+        <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-secondary-container text-on-secondary-container">
+          <span class="w-2 h-2 rounded-full bg-secondary sn-pulse-dot"></span>
+          <span id="connection-badge" data-design-text-token="label-lg" class="font-label text-label-lg">Koneksi Online • 99.98%</span>
+        </span>
+      </div>
+
+      <!-- Top Metric Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+        <!-- Active Plan -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" style="--sn-delay: 60ms" class="sn-animate-up sn-card-hover bg-surface-container-lowest rounded-lg p-gutter-lg shadow-lg shadow-shadow/5 hover:shadow-xl flex flex-col justify-between gap-gutter-md h-full">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <div>
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Paket Aktif</p>
+              <h2 id="plan-name" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Sentra 50 Mbps</h2>
+            </div>
+            <span class="material-symbols-outlined text-secondary text-headline-md" aria-hidden="true">router</span>
+          </header>
+          <div class="flex items-center justify-between pt-gutter-sm border-t border-outline-variant/40">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Kecepatan Simetris</span>
+            <span id="plan-speed" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary tabular-nums">50 / 50 Mbps</span>
+          </div>
+        </article>
+
+        <!-- Monthly Billing -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" style="--sn-delay: 120ms" class="sn-animate-up sn-card-hover bg-surface-container-lowest rounded-lg p-gutter-lg shadow-lg shadow-shadow/5 hover:shadow-xl flex flex-col justify-between gap-gutter-md h-full">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <div>
+              <p id="latest-bill-period" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Tagihan Desember 2026</p>
+              <h2 id="latest-bill-amount" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">Rp 329.000</h2>
+            </div>
+            <span class="material-symbols-outlined text-primary text-headline-md" aria-hidden="true">receipt_long</span>
+          </header>
+          <div class="flex items-center justify-between pt-gutter-sm border-t border-outline-variant/40">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Status Pembayaran</span>
+            <span id="latest-bill-status" data-design-text-token="label-lg" class="font-label text-label-lg text-secondary">Lunas • 02 Des</span>
+          </div>
+        </article>
+
+        <!-- Wi-Fi Quick Settings -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" style="--sn-delay: 180ms" class="sn-animate-up sn-card-hover bg-surface-container-lowest rounded-lg p-gutter-lg shadow-lg shadow-shadow/5 hover:shadow-xl flex flex-col justify-between gap-gutter-md h-full">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <div>
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Jaringan Wi-Fi Rumah</p>
+              <h2 id="wifi-ssid-display" data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Sentra_Kemang5G</h2>
+            </div>
+            <span class="material-symbols-outlined text-secondary text-headline-md" aria-hidden="true">wifi</span>
+          </header>
+          <div class="flex items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-outline-variant/40">
+            <span id="wifi-pass-text" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface">••••••••••</span>
+            <div class="flex items-center gap-3">
+              <button type="button" onclick="toggleWifiPass()" class="font-label text-label-lg text-primary hover:underline cursor-pointer">
+                <span id="wifi-toggle-label" data-design-text-token="label-lg">Lihat Sandi</span>
+              </button>
+              <button type="button" onclick="toggleWifiForm()" class="font-label text-label-sm text-secondary hover:underline cursor-pointer">
+                Ubah
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Inline Wi-Fi Settings Editor (Hidden until "Ubah" clicked) -->
+      <section id="wifi-editor" class="hidden sn-animate-fade bg-surface-container-lowest rounded-xl p-gutter-xl shadow-lg shadow-shadow/5 flex-col gap-gutter-md border border-outline-variant/40">
+        <div class="flex items-center justify-between">
+          <h2 class="font-title text-title-lg text-on-surface">Ubah Pengaturan Wi-Fi Rumah</h2>
+          <button type="button" onclick="toggleWifiForm()" class="text-on-surface-variant hover:text-on-surface cursor-pointer">
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        </div>
+        <form onsubmit="saveWifiSettings(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md items-end">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-lg text-on-surface">Nama Wi-Fi (SSID)</span>
+            <input id="edit-wifi-ssid" type="text" required minlength="3" maxlength="32" class="w-full px-gutter-md py-2.5 rounded bg-surface-container-lowest border border-outline-variant focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none font-body text-body-md">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-lg text-on-surface">Kata Sandi Wi-Fi Baru</span>
+            <input id="edit-wifi-pass" type="text" required minlength="8" maxlength="64" class="w-full px-gutter-md py-2.5 rounded bg-surface-container-lowest border border-outline-variant focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none font-mono text-mono-sm">
+          </label>
+          <button type="submit" id="btn-save-wifi" class="sn-btn-press px-gutter-lg py-3 rounded-full bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container transition-colors cursor-pointer">
+            Simpan Pengaturan
+          </button>
+        </form>
+      </section>
+
+      <!-- Recent Activity & Billing History -->
+      <section style="--sn-delay: 240ms" class="sn-animate-up bg-surface-container-lowest rounded-xl p-gutter-xl shadow-lg shadow-shadow/5 flex flex-col gap-gutter-md">
+        <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Riwayat Tagihan &amp; Aktivitas</h2>
+        <div id="invoice-list" class="divide-y divide-outline-variant/40"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/assets/ui.js"></script>
+  <script>
+    var wifiVisible = false;
+    var currentWifiPassword = '';
+    var currentWifiSsid = '';
+
+    function toggleWifiPass() {
+      wifiVisible = !wifiVisible;
+      document.getElementById('wifi-pass-text').textContent = wifiVisible ? currentWifiPassword : '••••••••••';
+      document.getElementById('wifi-toggle-label').textContent = wifiVisible ? 'Sembunyikan' : 'Lihat Sandi';
+    }
+
+    function toggleWifiForm() {
+      var editor = document.getElementById('wifi-editor');
+      var isHidden = editor.classList.contains('hidden');
+      if (isHidden) {
+        document.getElementById('edit-wifi-ssid').value = currentWifiSsid;
+        document.getElementById('edit-wifi-pass').value = currentWifiPassword;
+        editor.classList.remove('hidden');
+        editor.classList.add('flex');
+      } else {
+        editor.classList.add('hidden');
+        editor.classList.remove('flex');
+      }
+    }
+
+    function saveWifiSettings(e) {
+      e.preventDefault();
+      var ssid = document.getElementById('edit-wifi-ssid').value.trim();
+      var pass = document.getElementById('edit-wifi-pass').value.trim();
+
+      fetch('/api/dashboard/wifi', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ wifiSsid: ssid, wifiPassword: pass }),
+      })
+        .then(function (res) {
+          return res.json().then(function (data) { return { ok: res.ok, data: data }; });
+        })
+        .then(function (result) {
+          if (!result.ok) throw new Error(result.data.error || 'Gagal menyimpan pengaturan Wi-Fi.');
+          currentWifiSsid = result.data.wifiSsid;
+          currentWifiPassword = result.data.wifiPassword;
+          document.getElementById('wifi-ssid-display').textContent = currentWifiSsid;
+          if (wifiVisible) {
+            document.getElementById('wifi-pass-text').textContent = currentWifiPassword;
+          }
+          toggleWifiForm();
+          window.SentraUI.showToast(result.data.message);
+        })
+        .catch(function (err) {
+          window.SentraUI.showToast(err.message, 'error');
+        });
+    }
+
+    function handleLogout() {
+      fetch('/api/auth/logout', { method: 'POST' })
+        .finally(function () {
+          window.location.href = '../01-home-landing/01_Home_Landing.html';
+        });
+    }
+
+    (function loadDashboard() {
+      fetch('/api/dashboard')
+        .then(function (res) {
+          if (res.status === 401) {
+            window.location.href = '../06-login-pelanggan/06_Login_Pelanggan.html';
+            return null;
+          }
+          return res.json();
+        })
+        .then(function (data) {
+          if (!data || !data.customer) return;
+          var c = data.customer;
+          var pkg = data.package;
+          var invoices = data.invoices || [];
+
+          document.getElementById('header-customer').innerHTML =
+            '<span class="customer-name"></span> • <span class="font-mono text-mono-sm text-on-surface customer-id"></span>';
+          document.querySelector('#header-customer .customer-name').textContent = c.name;
+          document.querySelector('#header-customer .customer-id').textContent = c.customerId;
+          document.getElementById('customer-address').textContent = c.address;
+          document.getElementById('connection-badge').textContent =
+            'Koneksi ' + (c.connectionStatus === 'ONLINE' ? 'Online' : c.connectionStatus) + ' • ' + c.uptimePct;
+
+          if (pkg) {
+            document.getElementById('plan-name').textContent = pkg.name + ' Mbps';
+            document.getElementById('plan-speed').textContent = pkg.speedMbps + ' / ' + pkg.speedMbps + ' Mbps';
+          }
+
+          currentWifiSsid = c.wifiSsid;
+          currentWifiPassword = c.wifiPassword;
+          document.getElementById('wifi-ssid-display').textContent = currentWifiSsid;
+
+          if (invoices.length > 0) {
+            var latest = invoices[0];
+            document.getElementById('latest-bill-period').textContent = 'Tagihan ' + latest.periodLabel;
+            document.getElementById('latest-bill-amount').textContent = window.SentraUI.formatRupiah(latest.amountIdr);
+            document.getElementById('latest-bill-status').textContent =
+              (latest.status === 'LUNAS' ? 'Lunas' : 'Belum Lunas') + (latest.paidAt ? ' • ' + latest.paidAt : '');
+          }
+
+          var listEl = document.getElementById('invoice-list');
+          listEl.innerHTML = '';
+          invoices.forEach(function (inv) {
+            var row = document.createElement('div');
+            row.className = 'py-gutter-md flex flex-wrap items-center justify-between gap-gutter-sm';
+            row.innerHTML =
+              '<div>' +
+                '<p class="font-body text-title-md text-on-surface"></p>' +
+                '<p class="font-body text-body-md text-on-surface-variant"></p>' +
+              '</div>' +
+              '<span class="font-mono text-mono-sm text-secondary tabular-nums"></span>';
+
+            row.querySelector('div p:first-child').textContent = 'Tagihan Periode ' + inv.periodLabel;
+            row.querySelector('div p:last-child').textContent = 'Pembayaran via ' + inv.paymentMethod + ' • ' + inv.invoiceNumber;
+            row.querySelector('span').textContent = window.SentraUI.formatRupiah(inv.amountIdr) + ' • ' + (inv.status === 'LUNAS' ? 'Lunas' : 'Menunggu');
+            listEl.appendChild(row);
+          });
+        })
+        .catch(function () {
+          window.SentraUI.showToast('Gagal memuat data dasbor.', 'error');
+        });
+    })();
+  </script>
+</body></html>
