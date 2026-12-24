@@ -1,11 +1,14 @@
-.loop-stage {
+.sn-stage {
   --cartoon-bg: #FFF9F7;
   --cartoon-crimson: #8C0A0A;
   --cartoon-teal: #4CD4C0;
   --cartoon-teal-soft: #9CEBE2;
+  --cartoon-teal-dark: #0D7366;
   --cartoon-ink: #261717;
+  --cartoon-ink-muted: #5C4747;
   width: 100%;
   aspect-ratio: 16 / 9;
+  container-type: inline-size;
   position: relative;
   background: var(--cartoon-bg);
   overflow: hidden;
@@ -13,53 +16,269 @@
   font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
-.loop-stage .scene-svg {
+/* Subtle grid for Phase 1 Motion Graphics */
+.sn-stage .bg-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 50% 50%, rgba(156, 235, 226, 0.25) 0%, rgba(255, 249, 247, 0) 60%),
+    linear-gradient(to right, rgba(140, 10, 10, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(140, 10, 10, 0.035) 1px, transparent 1px);
+  background-size: 100% 100%, 5cqw 5cqw, 5cqw 5cqw;
+  opacity: 0;
+}
+
+.sn-stage.is-playing .bg-grid {
+  animation: snGridFade 3.8s ease forwards;
+}
+
+@keyframes snGridFade {
+  0% { opacity: 0; }
+  20%, 75% { opacity: 1; }
+  100% { opacity: 0.25; }
+}
+
+/* ============================================================
+   PHASE 1: MOTION GRAPHICS INTRO (0s - 3.2s)
+   ============================================================ */
+.sn-stage .intro-svg {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.sn-stage .fiber-beam {
+  fill: none;
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  stroke-dasharray: 180 650;
+  stroke-dashoffset: 180;
+  opacity: 0;
+}
+
+.sn-stage.is-playing .fiber-beam {
+  animation: snBeamShoot 1.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.sn-stage .fiber-beam.b2 { animation-delay: 0.08s; }
+.sn-stage .fiber-beam.b3 { animation-delay: 0.14s; }
+.sn-stage .fiber-beam.b4 { animation-delay: 0.2s; }
+
+@keyframes snBeamShoot {
+  0% { stroke-dashoffset: 200; opacity: 0; }
+  25% { opacity: 0.9; }
+  85% { opacity: 0.9; }
+  100% { stroke-dashoffset: -420; opacity: 0; }
+}
+
+.sn-stage .signal-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 12cqw;
+  height: 12cqw;
+  margin: -6cqw 0 0 -6cqw;
+  border-radius: 50%;
+  border: 0.32cqw solid var(--cartoon-teal);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.sn-stage .signal-ring.crimson {
+  border-color: rgba(140, 10, 10, 0.35);
+}
+
+.sn-stage.is-playing .signal-ring.r1 {
+  animation: snRingPulse 1.3s cubic-bezier(0.16, 1, 0.3, 1) 0.55s forwards;
+}
+.sn-stage.is-playing .signal-ring.r2 {
+  animation: snRingPulse 1.5s cubic-bezier(0.16, 1, 0.3, 1) 0.72s forwards;
+}
+
+@keyframes snRingPulse {
+  0% { transform: scale(0.35); opacity: 0.85; }
+  100% { transform: scale(3.5); opacity: 0; }
+}
+
+/* Intro Text Lockup (Wordmark + Tagline) */
+.sn-stage .intro-text-layer {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-left: 14.75cqw;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.sn-stage .intro-wordmark {
+  font-size: 6.5cqw;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--cartoon-ink);
+  opacity: 0;
+  transform: translateX(-2.25cqw);
+}
+
+.sn-stage.is-playing .intro-wordmark {
+  animation:
+    snWordIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) 1.35s forwards,
+    snWordOut 0.5s cubic-bezier(0.55, 0, 1, 0.45) 2.95s forwards;
+}
+
+@keyframes snWordIn {
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes snWordOut {
+  to { opacity: 0; transform: translateY(-2.5cqw) scale(0.92); }
+}
+
+.sn-stage .intro-tagline {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, 8.25cqw);
+  font-size: 2cqw;
+  font-weight: 600;
+  color: var(--cartoon-ink-muted);
+  white-space: nowrap;
+  opacity: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.sn-stage.is-playing .intro-tagline {
+  animation:
+    snTagIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) 1.7s forwards,
+    snTagOut 0.45s ease 2.95s forwards;
+}
+
+@keyframes snTagIn {
+  from { opacity: 0; transform: translate(-50%, 9.75cqw); }
+  to { opacity: 1; transform: translate(-50%, 8.25cqw); }
+}
+@keyframes snTagOut {
+  to { opacity: 0; transform: translate(-50%, 6.25cqw); }
+}
+
+/* ============================================================
+   HERO LOGO -> CHEST CORE MORPH
+   ============================================================ */
+.sn-stage .morph-logo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 12cqw;
+  height: 12cqw;
+  margin: -6cqw 0 0 -6cqw;
+  z-index: 8;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0);
+}
+
+.sn-stage.is-playing .morph-logo {
+  animation:
+    snLogoForm 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 0.55s forwards,
+    snLogoShiftForText 0.6s cubic-bezier(0.22, 1, 0.36, 1) 1.3s forwards,
+    snLogoToChest 0.85s cubic-bezier(0.22, 1, 0.36, 1) 3.1s forwards,
+    snLogoHideIntoSvg 0.05s linear 4.05s forwards;
+}
+
+@keyframes snLogoForm {
+  0% { opacity: 0; transform: scale(0) rotate(-25deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+
+@keyframes snLogoShiftForText {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(-18.75cqw, 0) scale(1); }
+}
+
+/* Target chest position in 800x450 is (210, 284); center is (400, 225) -> delta (-190, +59) = (-23.75cqw, +7.375cqw) */
+@keyframes snLogoToChest {
+  0% { transform: translate(-18.75cqw, 0) scale(1); opacity: 1; }
+  60% { transform: translate(-23.75cqw, 7.375cqw) scale(0.46); opacity: 1; }
+  100% { transform: translate(-23.75cqw, 7.375cqw) scale(0.38); opacity: 1; }
+}
+
+@keyframes snLogoHideIntoSvg {
+  to { opacity: 0; }
+}
+
+/* ============================================================
+   PHASE 2 & 3: CARTOON ROBOT & LOOPING SCENE (3.5s+)
+   ============================================================ */
+.sn-stage .cartoon-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 5;
   display: block;
 }
 
-/* Floating clouds */
-.loop-stage .cloud-1 {
-  animation: snCloudDrift1 8s ease-in-out infinite;
+.sn-stage .scene-backdrop {
+  opacity: 0;
 }
-.loop-stage .cloud-2 {
-  animation: snCloudDrift2 10s ease-in-out infinite;
-}
-
-@keyframes snCloudDrift1 {
-  0%, 100% { transform: translateX(0px); }
-  50% { transform: translateX(18px); }
-}
-@keyframes snCloudDrift2 {
-  0%, 100% { transform: translateX(0px); }
-  50% { transform: translateX(-20px); }
+.sn-stage.is-playing .scene-backdrop {
+  animation: snFadeInScene 0.7s ease 3.4s forwards;
 }
 
-/* Mascot bounce & hover shadow */
-.loop-stage .mascot-body {
-  animation: snMascotBounce 2s ease-in-out infinite;
-  transform-origin: 210px 260px;
+@keyframes snFadeInScene {
+  to { opacity: 1; }
 }
 
-.loop-stage .mascot-shadow {
-  animation: snShadowPulse 2s ease-in-out infinite;
-  transform-origin: 210px 362px;
+/* Robot unfolds from its chest core at (210, 284) */
+.sn-stage .robot-shell {
+  transform-origin: 210px 284px;
+  opacity: 0;
+  transform: scale(0.15);
+}
+
+.sn-stage.is-playing .robot-shell {
+  animation:
+    snRobotUnfold 0.75s cubic-bezier(0.34, 1.56, 0.64, 1) 3.75s forwards,
+    snMascotBounce 2s ease-in-out 4.55s infinite;
+}
+
+@keyframes snRobotUnfold {
+  0% { opacity: 0; transform: scale(0.15); }
+  40% { opacity: 1; }
+  100% { opacity: 1; transform: scale(1); }
 }
 
 @keyframes snMascotBounce {
   0%, 100% { transform: translateY(0px) rotate(0deg); }
-  50% { transform: translateY(-14px) rotate(-1.5deg); }
+  50% { transform: translateY(-13px) rotate(-1.5deg); }
 }
 
+.sn-stage .mascot-shadow {
+  transform-origin: 210px 362px;
+  opacity: 0;
+}
+
+.sn-stage.is-playing .mascot-shadow {
+  animation:
+    snShadowIn 0.5s ease 4.0s forwards,
+    snShadowPulse 2s ease-in-out 4.55s infinite;
+}
+
+@keyframes snShadowIn {
+  to { opacity: 0.2; }
+}
 @keyframes snShadowPulse {
   0%, 100% { transform: scaleX(1); opacity: 0.2; }
   50% { transform: scaleX(0.82); opacity: 0.12; }
 }
 
-/* Mascot blinking eyes */
-.loop-stage .mascot-eyes {
-  animation: snEyeBlink 3.6s ease-in-out infinite;
+.sn-stage .mascot-eyes {
+  animation: snEyeBlink 3.6s ease-in-out 4.6s infinite;
   transform-origin: 210px 232px;
 }
 
@@ -68,13 +287,12 @@
   46%, 94% { transform: scaleY(0.1); }
 }
 
-/* Mascot waving arms */
-.loop-stage .arm-left {
-  animation: snWaveLeft 2s ease-in-out infinite;
+.sn-stage .arm-left {
+  animation: snWaveLeft 2s ease-in-out 4.55s infinite;
   transform-origin: 152px 262px;
 }
-.loop-stage .arm-right {
-  animation: snWaveRight 2s ease-in-out infinite;
+.sn-stage .arm-right {
+  animation: snWaveRight 2s ease-in-out 4.55s infinite;
   transform-origin: 268px 262px;
 }
 
@@ -87,19 +305,10 @@
   50% { transform: rotate(-18deg); }
 }
 
-/* Wi-Fi pulse waves from mascot antenna */
-.loop-stage .wifi-arc-1 {
-  animation: snWifiPulse 1.6s ease-out infinite;
-  transform-origin: 210px 142px;
-}
-.loop-stage .wifi-arc-2 {
-  animation: snWifiPulse 1.6s ease-out 0.35s infinite;
-  transform-origin: 210px 142px;
-}
-.loop-stage .wifi-arc-3 {
-  animation: snWifiPulse 1.6s ease-out 0.7s infinite;
-  transform-origin: 210px 142px;
-}
+/* Wi-Fi arcs */
+.sn-stage .wifi-arc-1 { animation: snWifiPulse 1.6s ease-out 4.3s infinite; transform-origin: 210px 142px; opacity: 0; }
+.sn-stage .wifi-arc-2 { animation: snWifiPulse 1.6s ease-out 4.65s infinite; transform-origin: 210px 142px; opacity: 0; }
+.sn-stage .wifi-arc-3 { animation: snWifiPulse 1.6s ease-out 5.0s infinite; transform-origin: 210px 142px; opacity: 0; }
 
 @keyframes snWifiPulse {
   0% { opacity: 0; transform: scale(0.75); }
@@ -107,8 +316,21 @@
   100% { opacity: 0; transform: scale(1.35); }
 }
 
-/* Flowing dashed fiber lines */
-.loop-stage .fiber-dash {
+/* Activity Hub & Fiber Cables appear right after robot unfolds */
+.sn-stage .activity-hub {
+  opacity: 0;
+  transform: translateX(24px);
+}
+
+.sn-stage.is-playing .activity-hub {
+  animation: snHubIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) 4.35s forwards;
+}
+
+@keyframes snHubIn {
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.sn-stage .fiber-dash {
   stroke-dasharray: 10 8;
   animation: snDashFlow 0.9s linear infinite;
 }
@@ -117,80 +339,92 @@
   to { stroke-dashoffset: -36; }
 }
 
-/* Activity cartoon cards bobbing */
-.loop-stage .card-work { animation: snCardFloat 3s ease-in-out infinite; }
-.loop-stage .card-stream { animation: snCardFloat 3.4s ease-in-out 0.6s infinite; }
-.loop-stage .card-game { animation: snCardFloat 2.8s ease-in-out 1.1s infinite; }
+.sn-stage .card-work { animation: snCardFloat 3s ease-in-out 4.8s infinite; }
+.sn-stage .card-stream { animation: snCardFloat 3.4s ease-in-out 5.2s infinite; }
+.sn-stage .card-game { animation: snCardFloat 2.8s ease-in-out 5.6s infinite; }
 
 @keyframes snCardFloat {
   0%, 100% { transform: translateY(0px); }
   50% { transform: translateY(-7px); }
 }
 
-/* Cartoon person typing/nodding at desk */
-.loop-stage .person-head {
+.sn-stage .person-head {
   animation: snHeadBob 1.8s ease-in-out infinite;
-  transform-origin: 550px 168px;
+  transform-origin: 550px 126px;
 }
-
 @keyframes snHeadBob {
   0%, 100% { transform: rotate(0deg) translateY(0px); }
   50% { transform: rotate(3deg) translateY(2px); }
 }
 
-/* Speed lines */
-.loop-stage .speed-line {
-  stroke-dasharray: 28 60;
-  animation: snSpeedZip 1.2s linear infinite;
-}
+.sn-stage .cloud-1 { animation: snCloudDrift1 8s ease-in-out infinite; }
+.sn-stage .cloud-2 { animation: snCloudDrift2 10s ease-in-out infinite; }
+@keyframes snCloudDrift1 { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(18px); } }
+@keyframes snCloudDrift2 { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(-20px); } }
 
-@keyframes snSpeedZip {
-  to { stroke-dashoffset: -88; }
-}
-
-/* Top-left SentraNet badge */
-.loop-stage .brand-badge {
+/* Top-left Brand Badge appears once intro transitions to cartoon */
+.sn-stage .brand-badge {
   position: absolute;
-  top: 12px;
-  left: 14px;
+  top: 2.25cqw;
+  left: 2.75cqw;
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 1cqw;
   background: #FFFFFF;
   border: 2px solid var(--cartoon-ink);
-  padding: 4px 11px 4px 6px;
+  padding: 0.65cqw 1.6cqw 0.65cqw 0.9cqw;
   border-radius: 999px;
   box-shadow: 0 2.5px 0 var(--cartoon-ink);
-  z-index: 10;
+  z-index: 12;
+  opacity: 0;
+  transform: translateY(-10px);
 }
 
-.loop-stage .brand-badge span {
-  font-size: 13px;
+.sn-stage.is-playing .brand-badge {
+  animation: snBadgeIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 3.55s forwards;
+}
+
+@keyframes snBadgeIn {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.sn-stage .brand-badge span.brand-label {
+  font-size: clamp(11px, 1.85cqw, 15px);
   font-weight: 800;
   color: var(--cartoon-ink);
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
 }
 
-/* Bottom-left tagline pill */
-.loop-stage .loop-caption {
+/* Bottom-left caption pill */
+.sn-stage .loop-caption {
   position: absolute;
-  bottom: 12px;
-  left: 14px;
+  bottom: 2.25cqw;
+  left: 2.75cqw;
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 0.95cqw;
   background: var(--cartoon-teal-soft);
   border: 2px solid var(--cartoon-ink);
   color: var(--cartoon-ink);
-  font-size: 11px;
+  font-size: clamp(10px, 1.55cqw, 12.5px);
   font-weight: 800;
-  padding: 4px 11px;
+  padding: 0.65cqw 1.6cqw;
   border-radius: 999px;
   box-shadow: 0 2.5px 0 var(--cartoon-ink);
-  z-index: 10;
+  z-index: 12;
+  opacity: 0;
+  transform: translateY(10px);
 }
 
-.loop-stage .live-dot {
+.sn-stage.is-playing .loop-caption {
+  animation: snCaptionIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 4.4s forwards;
+}
+
+@keyframes snCaptionIn {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.sn-stage .live-dot {
   width: 7px;
   height: 7px;
   border-radius: 50%;
